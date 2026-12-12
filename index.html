@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eff4f1">
+  <meta name="description" content="《差啲撳咗》用五個香港常見騙案情境，練習停一停、查一查、問一問。免登入，無需提交個人資料。">
+  <title>差啲撳咗｜互動防騙練習</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要內容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-go-home aria-label="差啲撳咗首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M8 9.5A4.5 4.5 0 0 1 12.5 5h15A4.5 4.5 0 0 1 32 9.5v13a4.5 4.5 0 0 1-4.5 4.5h-8l-7 6v-6h0A4.5 4.5 0 0 1 8 22.5v-13Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 11v7m0 4h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>差啲撳咗</strong><small>互動防騙練習</small></span>
+      </a>
+      <nav class="header-nav" aria-label="主要導覽">
+        <button type="button" class="nav-link" data-go-home data-focus-target="scenarios">練習情境</button>
+        <button type="button" class="nav-link" data-go-home data-focus-target="pocket-guide">防騙小抄</button>
+      </nav>
+      <button type="button" class="header-cta" data-go-home data-focus-target="scenarios">開始練習<span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="home-view">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>日常防騙，先練一步</p>
+          <h1 id="hero-title">佢越催你，<br><span>越要停一停。</span></h1>
+          <p class="hero-lede">由一則似真嘅短訊、一通急促嘅電話開始。揀你會點做，睇清楚每一步藏住嘅訊號。</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-start-first>即刻試一個情境<span aria-hidden="true">↗</span></button>
+            <button class="button button-quiet" type="button" data-scroll-target="scenarios">睇晒五個情境</button>
+          </div>
+          <p class="hero-note"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.7c0 3.6-2.5 6.3-6 7.8-3.5-1.5-6-4.2-6-7.8V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.4 9.8 1.7 1.7 3.7-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>免登入・唔會提交資料・進度只留喺呢部裝置</p>
+        </div>
+        <div class="hero-visual" aria-label="模擬銀行短訊示範">
+          <div class="visual-caption"><span>收到訊息時</span><span class="caption-rule" aria-hidden="true"></span><span>先睇訊號</span></div>
+          <div class="phone-frame">
+            <div class="phone-topline"><span>9:41</span><span class="phone-status"><i></i><i></i><i></i></span></div>
+            <div class="message-head"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5.2c0 4.1-2.8 7.5-7 9.3-4.2-1.8-7-5.2-7-9.3V6l7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.4v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><strong>銀行通知</strong><small>短訊 · 剛剛</small></span><span class="fake-label">顯示名稱可偽冒</span></div>
+            <div class="sms-bubble"><p>【銀行通知】偵測到一筆 HK$8,680 海外交易。如非本人，請立即登入取消。</p><span class="sample-url">bank-alert.example / verify</span></div>
+            <div class="signal-note"><span class="signal-mark" aria-hidden="true">!</span><span><strong>急你做決定</strong><small>限時、損失威脅，先令你冇時間查證。</small></span></div>
+            <div class="phone-bottom"><span></span></div>
+          </div>
+          <p class="visual-footnote">以上係虛構短訊；網址使用保留嘅範例網域。</p>
+        </div>
+      </section>
+
+      <section class="scenario-section section-wrap" id="scenarios" aria-labelledby="scenario-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">五種熟口熟面嘅套路</p><h2 id="scenario-title">你會點樣接招？</h2></div>
+          <p class="section-aside"><span id="completion-count">0 / 5</span><br>個情境已練習</p>
+        </div>
+        <div class="scenario-grid" id="scenario-grid" aria-label="練習情境清單"></div>
+        <p class="privacy-note"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M6.2 8V5.9a3.8 3.8 0 0 1 7.6 0V8m-8.1 0h8.6c.9 0 1.6.7 1.6 1.6v5.2c0 .9-.7 1.6-1.6 1.6H5.7c-.9 0-1.6-.7-1.6-1.6V9.6c0-.9.7-1.6 1.6-1.6Z" stroke="currentColor" stroke-width="1.5"/><path d="M10 11v2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>進度只記喺你呢部裝置；清除瀏覽器資料會一併清除紀錄。</p>
+      </section>
+
+      <section class="guide-section" id="pocket-guide" aria-labelledby="guide-title">
+        <div class="guide-inner">
+          <div class="guide-heading"><p class="eyebrow">記住呢三步</p><h2 id="guide-title">停一停，<br>再查一查。</h2><p>唔需要即刻答。真正重要嘅事，值得你用自己嘅方法核實。</p></div>
+          <div class="guide-steps">
+            <article class="guide-step"><span class="guide-index">A</span><div><h3>停</h3><p>唔好急住按連結、轉帳、交資料或讀出驗證碼。先離開對方提供嘅頁面或通話。</p></div></article>
+            <article class="guide-step"><span class="guide-index">B</span><div><h3>查</h3><p>自己開已安裝嘅官方 App，或用你本身知道嘅官方聯絡方法查證。唔好用訊息內嘅電話或連結。</p></div></article>
+            <article class="guide-step"><span class="guide-index">C</span><div><h3>問</h3><p>涉及親友、工作或錢，改用原本存低嘅電話等另一條途徑確認；唔好只靠對方提供嘅答案。</p></div></article>
+          </div>
+        </div>
+        <div class="already-clicked"><strong>已經撳咗，或者交咗資料？</strong><span>即刻用官方 App 或官方聯絡渠道通知銀行及相關平台，要求保護帳戶；保留短訊同交易紀錄，並透過警方官方渠道求助。</span></div>
+      </section>
+
+      <section class="closing section-wrap" aria-label="開始練習">
+        <p>唔係你唔小心。好多騙局，正正就係為咗令人冇時間諗。</p>
+        <button class="button button-primary" type="button" data-scroll-target="scenarios">揀一個情境開始</button>
+      </section>
+    </div>
+
+    <section id="practice-view" class="practice-view" hidden aria-labelledby="practice-title">
+      <div class="practice-wrap">
+        <div class="practice-topline">
+          <button type="button" class="back-link" data-go-home data-focus-target="scenarios"><span aria-hidden="true">←</span> 所有情境</button>
+          <span class="simulation-label"><span aria-hidden="true"></span>模擬練習</span>
+        </div>
+        <div class="practice-heading-row">
+          <div><p id="practice-category" class="eyebrow"></p><h1 id="practice-title" tabindex="-1"></h1></div>
+          <div class="progress-readout"><span>本情境練習</span><span id="progress-copy"></span><div class="progress-track" role="progressbar" aria-label="本情境練習進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><span id="progress-fill"></span></div></div>
+        </div>
+        <div class="practice-layout">
+          <section class="simulation-panel" aria-label="情境內容">
+            <div class="sim-panel-top"><span class="sim-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="sim-channel"></span><span class="sim-example">情境示範</span></div>
+            <div id="sim-device" class="sim-device"></div>
+            <p class="sim-disclaimer">模擬情境；唔會連接真實銀行、速遞或電話服務。</p>
+          </section>
+          <section class="decision-panel" aria-label="練習選擇">
+            <div class="decision-intro"><span class="decision-mark" aria-hidden="true">?</span><div><p class="eyebrow" id="decision-count"></p><h2 id="decision-prompt" tabindex="-1"></h2></div></div>
+            <div id="choice-list" class="choice-list"></div>
+            <div id="feedback-region" class="feedback-region" aria-live="polite" aria-atomic="true"></div>
+            <aside class="quick-reminder"><span aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.7c0 3.6-2.5 6.3-6 7.8-3.5-1.5-6-4.2-6-7.8V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.4 9.8 1.7 1.7 3.7-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>一個好用嘅習慣</strong><br>對方越催、越要你保密，越值得停低，用自己搵到嘅官方方法核實。</p></aside>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="debrief-view" class="debrief-view" hidden aria-labelledby="debrief-title">
+      <div class="debrief-wrap">
+        <p class="eyebrow">情境拆解</p>
+        <div class="debrief-title-row"><div><h1 id="debrief-title" tabindex="-1"></h1><p id="debrief-lede" class="debrief-lede"></p></div><span class="debrief-seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 5 39 11v11.2c0 8.8-6 16.2-15 20-9-3.8-15-11.2-15-20V11l15-6Z" stroke="currentColor" stroke-width="2.5"/><path d="m16 23.5 5.2 5.2L32 18" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="debrief-grid">
+          <article class="debrief-card clue-card"><p class="eyebrow">留意呢幾個訊號</p><h2>可疑之處</h2><ul id="clue-list"></ul></article>
+          <article class="debrief-card verify-card"><p class="eyebrow">下次可以咁做</p><h2>安全查證</h2><ol id="verify-list"></ol></article>
+        </div>
+        <div class="debrief-reminder"><span class="reminder-letter">記</span><p><strong>唔使靠估。</strong>離開對方提供嘅連結或電話，自己打開官方 App、用已知官方聯絡方法，或者直接聯絡當事人核實。</p></div>
+        <div class="debrief-actions"><button type="button" class="button button-primary" data-next-scenario>再練另一個情境<span aria-hidden="true">↗</span></button><button type="button" class="button button-quiet" data-go-home data-focus-target="scenarios">返回情境清單</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><span class="footer-brand">差啲撳咗</span><p>學習用途嘅虛構示範，並非任何銀行、商戶或政府部門嘅官方平台。</p><span class="footer-mark">停・查・問</span></div>
+  </footer>
+</body>
+</html>
