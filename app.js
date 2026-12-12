@@ -205,6 +205,7 @@ const scenarios = [
     }
   }
 ];
+scenarios.push(...additionalScenarios);
 
 const iconMarkup = {
   bank: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 9h18L12 4 3 9Zm2 2v7m5-7v7m4-7v7m5-7v7M3 20h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -250,16 +251,60 @@ function showHome(focusId = null) {
   scrollTop();
   if (focusId) requestAnimationFrame(() => document.getElementById(focusId)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }));
 }
-function updateCompletionCount() {
-  const label = document.getElementById("completion-count");
-  label.textContent = `${state.completed.length} / ${scenarios.length}`;
-  document.getElementById("scenario-grid").innerHTML = scenarios.map(item => `
-    <button class="scenario-card" type="button" data-scenario="${escapeHtml(item.id)}" aria-label="開始練習：${escapeHtml(item.category)}，${escapeHtml(item.title)}">
+function getVisibleScenarios() {
+  const query = document.getElementById("scenario-search").value.trim().toLowerCase();
+  const category = document.getElementById("category-filter").value;
+  const status = document.getElementById("status-filter").value;
+  return scenarios.filter(item => {
+    const matchesQuery = !query || `${item.category} ${item.title} ${item.summary}`.toLowerCase().includes(query);
+    const matchesCategory = !category || item.category === category;
+    const isDone = state.completed.includes(item.id);
+    const matchesStatus = status === "all" || (status === "done" ? isDone : !isDone);
+    return matchesQuery && matchesCategory && matchesStatus;
+  });
+}
+function renderScenarioList() {
+  const visible = getVisibleScenarios();
+  const grid = document.getElementById("scenario-grid");
+  grid.innerHTML = visible.map(item => `
+    <button class="scenario-card" type="button" data-scenario="${escapeHtml(item.id)}" aria-label="開始練習：${escapeHtml(item.category)}，${escapeHtml(item.title)}${state.completed.includes(item.id) ? "，已練習" : "，未練習"}">
       <span class="card-top"><span class="card-icon">${iconMarkup[item.icon]}</span><span class="card-number">${item.number}</span></span>
       <span class="card-title">${escapeHtml(item.category)}</span>
       <span class="card-desc">${escapeHtml(item.summary)}</span>
       <span class="card-state">${state.completed.includes(item.id) ? "已練習 · 再做一次" : "開始練習"}</span><span class="card-arrow" aria-hidden="true">↗</span>
     </button>`).join("");
+  document.getElementById("scenario-empty").hidden = visible.length !== 0;
+  document.getElementById("scenario-results").textContent = `顯示 ${visible.length} 個情境（共 ${scenarios.length} 個）`;
+}
+function updateCompletionCount() {
+  document.getElementById("completion-count").textContent = `${state.completed.length} / ${scenarios.length}`;
+  document.getElementById("reset-progress").disabled = state.completed.length === 0;
+  renderScenarioList();
+}
+function populateCategoryFilter() {
+  const filter = document.getElementById("category-filter");
+  const categories = [...new Set(scenarios.map(item => item.category))];
+  filter.innerHTML = `<option value="">全部類別</option>${categories.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join("")}`;
+}
+function resetProgress() {
+  if (!state.completed.length) return;
+  if (!window.confirm("要清除這部裝置上所有已練習紀錄嗎？清除後可以重新練習。")) return;
+  state.completed = [];
+  saveCompleted();
+  updateCompletionCount();
+  document.getElementById("progress-message").textContent = "進度已清除，可以重新開始練習。";
+}
+function startRandomScenario() {
+  const available = getVisibleScenarios();
+  if (!available.length) {
+    document.getElementById("progress-message").textContent = "目前篩選沒有可抽選的情境；請調整搜尋或篩選條件。";
+    return;
+  }
+  const fresh = available.filter(item => !state.completed.includes(item.id));
+  const pool = fresh.length ? fresh : available;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById("progress-message").textContent = fresh.length ? "隨機挑戰優先選了未練習情境。" : "符合條件的情境都已練習，已從目前清單隨機抽選。";
+  startScenario(chosen.id);
 }
 function startScenario(id) {
   const scenario = getScenario(id);
@@ -353,6 +398,9 @@ function finishScenario() {
   document.getElementById("debrief-lede").textContent = "呢個情境唔係考你會唔會中招，而係一齊拆解對方點樣催促你，以及可以點樣安全查證。";
   document.getElementById("clue-list").innerHTML = scenario.clues.map(item => `<li>${escapeHtml(item)}</li>`).join("");
   document.getElementById("verify-list").innerHTML = scenario.verify.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+  const sourceSection = document.getElementById("source-section");
+  sourceSection.hidden = !scenario.sources?.length;
+  document.getElementById("source-list").innerHTML = (scenario.sources || []).map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a></li>`).join("");
   document.querySelector(".progress-track").setAttribute("aria-valuenow", "100");
   document.getElementById("progress-fill").style.width = "100%";
   scrollTop();
@@ -365,6 +413,8 @@ function startNextScenario() {
 }
 
 document.addEventListener("click", event => {
+  if (event.target.closest("#random-scenario")) { startRandomScenario(); return; }
+  if (event.target.closest("#reset-progress")) { resetProgress(); return; }
   const scenarioButton = event.target.closest("[data-scenario]");
   if (scenarioButton) { startScenario(scenarioButton.dataset.scenario); return; }
   const homeButton = event.target.closest("[data-go-home]");
@@ -378,4 +428,8 @@ document.addEventListener("click", event => {
   if (event.target.closest("[data-start-first]")) { startScenario("bank"); return; }
   if (event.target.closest("[data-next-scenario]")) startNextScenario();
 });
+document.getElementById("scenario-search").addEventListener("input", updateCompletionCount);
+document.getElementById("category-filter").addEventListener("change", updateCompletionCount);
+document.getElementById("status-filter").addEventListener("change", updateCompletionCount);
+populateCategoryFilter();
 updateCompletionCount();

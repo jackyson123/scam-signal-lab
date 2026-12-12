@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eff4f1">
-  <meta name="description" content="《差啲撳咗》用五個香港常見騙案情境，練習停一停、查一查、問一問。免登入，無需提交個人資料。">
+  <meta name="description" content="《差啲撳咗》用香港常見騙案情境，練習停一停、查一查、問一問。免登入，無需提交個人資料。">
   <title>差啲撳咗｜互動防騙練習</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script src="./scenarios-extra.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -36,7 +38,7 @@
           <p class="hero-lede">由一則似真嘅短訊、一通急促嘅電話開始。揀你會點做，睇清楚每一步藏住嘅訊號。</p>
           <div class="hero-actions">
             <button class="button button-primary" type="button" data-start-first>即刻試一個情境<span aria-hidden="true">↗</span></button>
-            <button class="button button-quiet" type="button" data-scroll-target="scenarios">睇晒五個情境</button>
+            <button class="button button-quiet" type="button" data-scroll-target="scenarios">瀏覽所有情境</button>
           </div>
           <p class="hero-note"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.7c0 3.6-2.5 6.3-6 7.8-3.5-1.5-6-4.2-6-7.8V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.4 9.8 1.7 1.7 3.7-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>免登入・唔會提交資料・進度只留喺呢部裝置</p>
         </div>
@@ -55,9 +57,25 @@
 
       <section class="scenario-section section-wrap" id="scenarios" aria-labelledby="scenario-title">
         <div class="section-heading">
-          <div><p class="eyebrow">五種熟口熟面嘅套路</p><h2 id="scenario-title">你會點樣接招？</h2></div>
-          <p class="section-aside"><span id="completion-count">0 / 5</span><br>個情境已練習</p>
+          <div><p class="eyebrow">香港常見騙案練習</p><h2 id="scenario-title">你會點樣接招？</h2></div>
+          <p class="section-aside"><span id="completion-count">0 / 17</span><br>已練習</p>
         </div>
+        <div class="scenario-tools" aria-label="搜尋及管理練習情境">
+          <label class="scenario-search-label" for="scenario-search">搜尋情境
+            <input id="scenario-search" type="search" placeholder="例如：投資、短訊、借錢" autocomplete="off">
+          </label>
+          <label class="scenario-filter-label" for="category-filter">類別
+            <select id="category-filter"><option value="">全部類別</option></select>
+          </label>
+          <label class="scenario-filter-label" for="status-filter">練習進度
+            <select id="status-filter"><option value="all">全部進度</option><option value="todo">未練習</option><option value="done">已練習</option></select>
+          </label>
+          <button class="button button-primary random-button" id="random-scenario" type="button">隨機挑一個<span aria-hidden="true">↗</span></button>
+          <button class="progress-reset" id="reset-progress" type="button">重設進度</button>
+        </div>
+        <p class="scenario-results" id="scenario-results" role="status" aria-live="polite"></p>
+        <p class="progress-message" id="progress-message" role="status" aria-live="polite"></p>
+        <p class="scenario-empty" id="scenario-empty" hidden>搵唔到相符情境。試下其他關鍵字，或者改返「全部類別」及「全部進度」。</p>
         <div class="scenario-grid" id="scenario-grid" aria-label="練習情境清單"></div>
         <p class="privacy-note"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M6.2 8V5.9a3.8 3.8 0 0 1 7.6 0V8m-8.1 0h8.6c.9 0 1.6.7 1.6 1.6v5.2c0 .9-.7 1.6-1.6 1.6H5.7c-.9 0-1.6-.7-1.6-1.6V9.6c0-.9.7-1.6 1.6-1.6Z" stroke="currentColor" stroke-width="1.5"/><path d="M10 11v2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>進度只記喺你呢部裝置；清除瀏覽器資料會一併清除紀錄。</p>
       </section>
@@ -114,6 +132,10 @@
           <article class="debrief-card clue-card"><p class="eyebrow">留意呢幾個訊號</p><h2>可疑之處</h2><ul id="clue-list"></ul></article>
           <article class="debrief-card verify-card"><p class="eyebrow">下次可以咁做</p><h2>安全查證</h2><ol id="verify-list"></ol></article>
         </div>
+        <section class="source-section" id="source-section" aria-labelledby="source-title" hidden>
+          <p class="eyebrow">延伸查證</p><h2 id="source-title">香港官方及消費者資訊</h2>
+          <ul id="source-list"></ul>
+        </section>
         <div class="debrief-reminder"><span class="reminder-letter">記</span><p><strong>唔使靠估。</strong>離開對方提供嘅連結或電話，自己打開官方 App、用已知官方聯絡方法，或者直接聯絡當事人核實。</p></div>
         <div class="debrief-actions"><button type="button" class="button button-primary" data-next-scenario>再練另一個情境<span aria-hidden="true">↗</span></button><button type="button" class="button button-quiet" data-go-home data-focus-target="scenarios">返回情境清單</button></div>
       </div>
