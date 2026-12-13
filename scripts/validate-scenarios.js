@@ -11,7 +11,7 @@ const knownIcons = new Set(["bank", "parcel", "job", "relative", "support"]);
 const requiredChoiceFields = ["label", "tone", "tag", "title", "feedback", "impact"];
 const requiredNodeFields = ["step", "channel", "sender", "message", "prompt", "choices"];
 
-assert.equal(extras.length, 12, "預期新增 12 個情境");
+assert.equal(extras.length, 13, "預期新增 13 個情境");
 for (const scenario of extras) {
   assert.ok(!knownIds.has(scenario.id), `情境識別碼重複：${scenario.id}`);
   knownIds.add(scenario.id);
@@ -54,7 +54,7 @@ const html = fs.readFileSync("index.html", "utf8");
 const readme = fs.readFileSync("README.md", "utf8");
 assert.ok(app.includes("scenarios.push(...additionalScenarios)"), "app.js 未載入新增情境資料");
 assert.ok(html.indexOf('src="./scenarios-extra.js"') < html.indexOf('src="./app.js"'), "情境資料必須先於互動程式載入");
-assert.ok(readme.includes("17 個情境"), "README 未更新情境數量");
+assert.ok(readme.includes("18 個情境"), "README 未更新情境數量");
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, "HTML 有重複 id");
 for (const id of ["scenario-search", "category-filter", "status-filter", "random-scenario", "reset-progress", "scenario-grid", "source-list"]) {
