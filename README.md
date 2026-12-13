@@ -55,6 +55,7 @@
 - **門票轉售：**[香港警務處演唱會門票騙案資訊](https://www.police.gov.hk/offbeat120/scam/how-to-avoid-concert-ticket-scams.html)、[消費者委員會門票轉售提示](https://www.consumer.org.hk/tc/shopping-guide/tips/2021-tips-ticket-selling-platform)
 - **假慈善：**[香港警務處防騙協調中心警示](https://www.adcc.gov.hk/zh-hk/alerts-detail/alerts-1993937720898551809.html)、[政府新聞處籌款提醒](https://www.info.gov.hk/gia/general/202402/21/P2024022100234.htm)
 - **商業電郵匯款：**[守網者電郵騙案](https://cyberdefender.hk/email_scam/)、[香港警務處銀行帳戶資料提示（PDF）](https://www.police.gov.hk/info/doc/bankdetails_c.pdf)
+- **AI 深偽冒充家人：**[守網者：防騙視伏器](https://cyberdefender.hk/scameter/)、[香港警務處防騙協調中心](https://www.adcc.gov.hk/zh-hk/)（防騙易熱線 18222）
 - **假銀行安全戶口：**[香港警務處防範假銀行職員騙案](https://www.police.gov.hk/offbeat120/scam/06_hk-fake-bank-staff-prevention.html)、[金管局詐騙警示](https://www.hkma.gov.hk/chi/news-and-media/scam-alert/2026/11/20261111-3/)
 
 以上來源支持相應情境的手法和查證建議；各來源適用範圍不同，請以來源原文及相關機構最新資訊為準。
