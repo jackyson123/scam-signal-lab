@@ -202,5 +202,22 @@ const additionalScenarios = [
         { label: "掛線，不轉帳，自己聯絡銀行", tone: "safe", tag: "安全做法", title: "停止通話並自行查證", feedback: "啱。不要交碼或轉帳；如已交出資料，立即聯絡銀行保護帳戶。", impact: "未有把驗證碼交給陌生來電者。", next: null }
       ] }
     }
+  }  ,
+  {
+    id: "deepfake-family", number: "18", category: "AI 深偽冒充家人", title: "視像入面係個仔，但把聲怪怪哋", summary: "AI 仿聲變臉冒充家人急需用錢，教你用家庭暗語同收線回撥拆穿。", icon: "relative",
+    clues: ["聲音同樣貌都可以由 AI 仿造，短短幾秒公開影片已經夠素材；見到樣、聽到聲都唔等於係真人。", "對方用車禍、被捕、急用錢製造恐慌，催你即刻轉帳，唔畀你慢慢諗。", "視像畫面短、模糊、口型唔夾，或者對方避開正面同特定動作，都係警號。"],
+    verify: ["收線，自己由通訊錄撥返家人平日用開嘅號碼，唔好回撥來電號碼。", "問預先約定嘅家庭暗語，或者只有家人知嘅問題；答唔出就當係假。", "有懷疑打防騙易熱線 18222；如已轉帳，立即聯絡銀行同警方。"],
+    sources: [{ title: "守網者：防騙視伏器 Scameter", url: "https://cyberdefender.hk/scameter/" }, { title: "香港警務處防騙協調中心", url: "https://www.adcc.gov.hk/zh-hk/" }],
+    nodes: {
+      start: { step: 1, channel: "模擬視像來電", sender: "自稱係你個仔", senderNote: "來電號碼同家人一樣・身分未核實", time: "通話中", mock: "call", callName: "仔仔（視像）", callSource: "虛構示範・畫面可能由 AI 生成", message: "媽，我撞車呀，依家喺醫院，要即刻交按金先做手術，你快啲轉 HK$50,000 去呢個戶口，唔好同其他人講住！", annotation: "樣同聲都可能係 AI 仿造；越急、越要你保密，越要停低核實。", prompt: "你會點樣做？", choices: [
+        { label: "即刻轉帳，救人要緊", tone: "risk", tag: "有風險", title: "唔好喺恐慌下轉帳", feedback: "AI 只需幾秒公開影片就仿到聲同樣；轉帳去陌生戶口，錢好難追回。", impact: "對方再要求你加碼，話手術費唔夠。", next: "deepfake-more" },
+        { label: "收線，自己撥返個仔平日嘅號碼", tone: "safe", tag: "安全做法", title: "收線回撥，先核實真身", feedback: "啱。唔好回撥來電號碼（可以偽造），由通訊錄自己撥，或者問其他家人。", impact: "你聯絡到真人，佢平安無事，冇撞車。", next: null },
+        { label: "問佢家庭暗語，或者叫佢做指定動作", tone: "caution", tag: "仍要查證", title: "暗語同動作可以幫手，但唔係百分百", feedback: "預先約定、只有家人知嘅暗語好有用；指定動作亦可能令深偽畫面露破綻。但最穩陣仍然係收線回撥。", impact: "對方支吾以對，話訊號差，催你快啲轉錢。", next: "deepfake-more" }
+      ] },
+      "deepfake-more": { step: 2, channel: "模擬視像來電", sender: "自稱係你個仔", senderNote: "仍未經獨立核實", time: "通話中", message: "唔好問咁多啦，醫生等緊！你轉咗先，我之後解釋畀你聽。記住唔好打畀其他人，會累死我㗎！", annotation: "阻止你向其他家人核實，係騙徒常用手法。", prompt: "下一步點處理？", choices: [
+        { label: "照轉，唔好累到個仔", tone: "risk", tag: "有風險", title: "停止轉帳，先搵真人核實", feedback: "真正嘅家人唔會阻止你搵其他家人幫手；越催越要停。", impact: "收線，撥返家人平日號碼，有懷疑打 18222。", next: null },
+        { label: "收線，聯絡其他家人同個仔本人", tone: "safe", tag: "安全做法", title: "用自己嘅渠道核實", feedback: "啱。停、查、問：停低唔轉帳，查真人，問其他家人。", impact: "未有轉帳，家人確認平安。", next: null }
+      ] }
+    }
   }
 ];
