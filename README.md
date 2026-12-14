@@ -4,7 +4,7 @@
 
 ## 練習情境
 
-現有 18 個情境：
+現有 19 個情境：
 
 1. 假銀行交易警報短訊
 2. 速遞補款訊息
@@ -24,6 +24,7 @@
 16. 冒充供應商或主管要求更改匯款資料
 17. 假冒銀行職員要求轉錢到「安全戶口」
 18. AI 深偽冒充家人視像求救（家庭暗語＋收線回撥）
+19. 精準詐騙：冒充機構職員講得出身份證同住址（知你資料唔等於係真）
 
 每個新增情境都有分支選擇、即時回饋、可疑線索、安全查證步驟和可點開的香港官方或消費者資訊來源。官方來源用來支持常見手法和查證建議；情境是學習用虛構例子，不代表發生率排名或個案統計。
 
@@ -55,6 +56,7 @@
 - **門票轉售：**[香港警務處演唱會門票騙案資訊](https://www.police.gov.hk/offbeat120/scam/how-to-avoid-concert-ticket-scams.html)、[消費者委員會門票轉售提示](https://www.consumer.org.hk/tc/shopping-guide/tips/2021-tips-ticket-selling-platform)
 - **假慈善：**[香港警務處防騙協調中心警示](https://www.adcc.gov.hk/zh-hk/alerts-detail/alerts-1993937720898551809.html)、[政府新聞處籌款提醒](https://www.info.gov.hk/gia/general/202402/21/P2024022100234.htm)
 - **商業電郵匯款：**[守網者電郵騙案](https://cyberdefender.hk/email_scam/)、[香港警務處銀行帳戶資料提示（PDF）](https://www.police.gov.hk/info/doc/bankdetails_c.pdf)
+- **精準詐騙：**[香港警務處防騙協調中心](https://www.adcc.gov.hk/zh-hk/)（防騙易熱線 18222）、[守網者：防騙視伏器](https://cyberdefender.hk/scameter/)、[香港網絡安全事故協調中心 HKCERT](https://www.hkcert.org/)
 - **AI 深偽冒充家人：**[守網者：防騙視伏器](https://cyberdefender.hk/scameter/)、[香港警務處防騙協調中心](https://www.adcc.gov.hk/zh-hk/)（防騙易熱線 18222）
 - **假銀行安全戶口：**[香港警務處防範假銀行職員騙案](https://www.police.gov.hk/offbeat120/scam/06_hk-fake-bank-staff-prevention.html)、[金管局詐騙警示](https://www.hkma.gov.hk/chi/news-and-media/scam-alert/2026/11/20261111-3/)
 
@@ -79,7 +81,7 @@ python3 -m http.server 4173
 - `index.html`：頁面結構、導覽、搜尋篩選及來源區。
 - `favicon.svg`：配合品牌的瀏覽器網站圖示。
 - `style.css`：色彩、排版、手機版和互動狀態。
-- `scenarios-extra.js`：13 個新增情境、分支回饋及參考來源。
+- `scenarios-extra.js`：14 個新增情境、分支回饋及參考來源。
 - `app.js`：原有 5 個情境、互動流程、篩選、進度儲存和情境拆解。
 - `scripts/validate-scenarios.js`：免依賴的情境結構驗證。
 - `.github/workflows/validate.yml`：推送和 Pull Request 時的自動檢查。

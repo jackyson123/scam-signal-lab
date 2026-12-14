@@ -219,5 +219,22 @@ const additionalScenarios = [
         { label: "收線，聯絡其他家人同個仔本人", tone: "safe", tag: "安全做法", title: "用自己嘅渠道核實", feedback: "啱。停、查、問：停低唔轉帳，查真人，問其他家人。", impact: "未有轉帳，家人確認平安。", next: null }
       ] }
     }
+  }  ,
+  {
+    id: "targeted-scam", number: "19", category: "精準詐騙", title: "佢講得出我身份證同住址，係咪真？", summary: "冒充機構職員講得出個人資料，教你記住：知你資料唔等於係真，要收線自己打官方電話核實。", icon: "support",
+    clues: ["對方講得出姓名、身份證號碼同住址，可能係資料外洩後拼湊出嚟，唔等於佢係真職員。", "知你資料唔等於係真：HKCERT 提醒，唔好因為對方講得出個人資料就當佢係相熟或可信。", "催你即刻交驗證碼、銀行資料或轉帳，又唔畀你收線核實，係重要警號。"],
+    verify: ["收線，唔好用來電者畀嘅號碼或連結；自己查機構官方網站／文件上嘅電話，再打返去核實。", "唔好透露密碼、一次性驗證碼、信用卡安全碼，亦唔好按指示轉帳。", "有疑問打防騙易熱線 18222；如已交資料或轉帳，立即聯絡銀行同警方。"],
+    sources: [{ title: "香港警務處防騙協調中心（防騙易熱線 18222）", url: "https://www.adcc.gov.hk/zh-hk/" }, { title: "守網者：防騙視伏器 Scameter", url: "https://cyberdefender.hk/scameter/" }, { title: "香港網絡安全事故協調中心 HKCERT", url: "https://www.hkcert.org/" }],
+    nodes: {
+      start: { step: 1, channel: "模擬來電", sender: "自稱保險公司職員", senderNote: "來電者身分未核實・資料全屬虛構", time: "通話中", mock: "call", callName: "保險公司客戶服務", callSource: "陌生來電・虛構示範", message: "陳先生你好，我係保險公司職員。你身份證係 A123456(7)，住沙田虛構街 1 號 8 樓 A 室（全部虛構資料）。你份保單有異常，要即刻核實銀行戶口，先可以避免被凍結。", annotation: "講得出身份證同住址唔等於係真；資料可能外洩或拼湊得嚟。", prompt: "佢講得出咁多資料，你會點做？", choices: [
+        { label: "佢知我資料，應該係真，照佢指示做", tone: "risk", tag: "有風險", title: "知你資料唔等於係真", feedback: "精準詐騙正係利用外洩個人資料令人放下戒心；講得出資料，唔代表來電者係機構職員。", impact: "對方跟住要求你讀出短訊驗證碼，話要完成核實。", next: "targeted-code" },
+        { label: "收線，自己打返保險公司官方電話核實", tone: "safe", tag: "安全做法", title: "收線，自己搵官方渠道", feedback: "啱。唔好用對方畀嘅號碼；自己查保單文件或官方網站電話打返去問。有疑問打 18222。", impact: "官方回覆保單正常，冇打過呢個電話。", next: null },
+        { label: "問佢再講多啲我嘅資料證明身分", tone: "caution", tag: "仍要查證", title: "講得多唔等於可信", feedback: "對方可能掌握更多外洩資料，答得出都唔證明身分；最穩陣係收線自行核實。", impact: "對方再講出你電話同保單編號（虛構），催你唔好收線。", next: "targeted-code" }
+      ] },
+      "targeted-code": { step: 2, channel: "模擬來電", sender: "自稱保險公司職員", senderNote: "仍未經獨立核實", time: "通話中", mock: "call", callName: "保險公司客戶服務", callSource: "模擬通話・非真實來電", message: "我連你電話同保單編號都知，點會係假？你而家讀出短訊驗證碼，或者撳我 send 畀你嘅連結登入核實，唔好收線，收線就會凍結保單。", annotation: "阻止你收線核實、索取驗證碼或叫你撳連結，都係警號。", prompt: "下一步點處理？", choices: [
+        { label: "讀出驗證碼／撳連結登入", tone: "risk", tag: "有風險", title: "唔好交驗證碼，唔好撳來歷不明連結", feedback: "驗證碼可能授權登入或交易；假網站亦會套取密碼同銀行資料。", impact: "立即收線，自己打官方電話；如已交資料，聯絡銀行同打 18222。", next: null },
+        { label: "收線，自己打官方電話，有疑問打 18222", tone: "safe", tag: "安全做法", title: "停、查、問", feedback: "啱。停低唔交資料，查官方渠道，問清楚先決定；知你資料唔等於係真。", impact: "未有交出驗證碼或登入假網站，保單經官方確認正常。", next: null }
+      ] }
+    }
   }
 ];
