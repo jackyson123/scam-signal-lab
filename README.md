@@ -4,7 +4,7 @@
 
 ## 練習情境
 
-現有 20 個情境：
+現有 21 個情境：
 
 1. 假銀行交易警報短訊
 2. 速遞補款訊息
@@ -26,6 +26,7 @@
 18. AI 深偽冒充家人視像求救（家庭暗語＋收線回撥）
 19. 精準詐騙：冒充機構職員講得出身份證同住址（知你資料唔等於係真）
 20. 骨灰龕／拜山用品推銷：代辦福位限時優惠催訂金（查官方登記冊、合約同收款人）
+21. 除濕機／上門防霉服務推銷：免費上門查霉即場推銷（核實公司、書面報價同收款人）
 
 每個新增情境都有分支選擇、即時回饋、可疑線索、安全查證步驟和可點開的香港官方或消費者資訊來源。官方來源用來支持常見手法和查證建議；情境是學習用虛構例子，不代表發生率排名或個案統計。
 
@@ -60,6 +61,7 @@
 - **精準詐騙：**[香港警務處防騙協調中心](https://www.adcc.gov.hk/zh-hk/)（防騙易熱線 18222）、[守網者：防騙視伏器](https://cyberdefender.hk/scameter/)、[香港網絡安全事故協調中心 HKCERT](https://www.hkcert.org/)
 - **AI 深偽冒充家人：**[守網者：防騙視伏器](https://cyberdefender.hk/scameter/)、[香港警務處防騙協調中心](https://www.adcc.gov.hk/zh-hk/)（防騙易熱線 18222）
 - **骨灰龕／拜山用品推銷：**[食環署私營骨灰安置所消費者資訊](https://www.fehd.gov.hk/rpc/tc/info_consumer/index.html)、[食環署私營骨灰安置所登記冊](https://www.fehd.gov.hk/pclb/tc_chi/list_pc_registration_part1.php)
+- **除濕機／上門防霉服務推銷：**[消費者委員會免費檢查背後銷售手法提醒](https://www.consumer.org.hk/en/press-release/488-health-food)、[守網者防騙視伏器](https://cyberdefender.hk/scameter/)
 - **假銀行安全戶口：**[香港警務處防範假銀行職員騙案](https://www.police.gov.hk/offbeat120/scam/06_hk-fake-bank-staff-prevention.html)、[金管局詐騙警示](https://www.hkma.gov.hk/chi/news-and-media/scam-alert/2026/11/20261111-3/)
 
 以上來源支持相應情境的手法和查證建議；各來源適用範圍不同，請以來源原文及相關機構最新資訊為準。
@@ -83,7 +85,7 @@ python3 -m http.server 4173
 - `index.html`：頁面結構、導覽、搜尋篩選及來源區。
 - `favicon.svg`：配合品牌的瀏覽器網站圖示。
 - `style.css`：色彩、排版、手機版和互動狀態。
-- `scenarios-extra.js`：15 個新增情境、分支回饋及參考來源。
+- `scenarios-extra.js`：16 個新增情境、分支回饋及參考來源。
 - `app.js`：原有 5 個情境、互動流程、篩選、進度儲存和情境拆解。
 - `scripts/validate-scenarios.js`：免依賴的情境結構驗證。
 - `.github/workflows/validate.yml`：推送和 Pull Request 時的自動檢查。
